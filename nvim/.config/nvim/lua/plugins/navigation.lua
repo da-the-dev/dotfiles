@@ -72,11 +72,15 @@ return {
     init = function()
       -- The outline keeps using the window it was opened from, and errors on every cursor move
       -- once that's closed. Point it at the window you're in when that shows the same file.
+      -- Only when its window is gone or shows another file: opening the outline splits the
+      -- file's window first, and taking that split made the first jump land in the outline.
       vim.api.nvim_create_autocmd({ "WinEnter", "BufEnter" }, {
         callback = function()
           local manager = package.loaded["neo-tree.sources.manager"]
           local ok, state = pcall(function() return manager.get_state("document_symbols") end)
-          if ok and state and state.lsp_bufnr == vim.api.nvim_get_current_buf() then
+          if not (ok and state and state.lsp_bufnr == vim.api.nvim_get_current_buf()) then return end
+          local win = state.lsp_winid
+          if not (win and vim.api.nvim_win_is_valid(win) and vim.api.nvim_win_get_buf(win) == state.lsp_bufnr) then
             state.lsp_winid = vim.api.nvim_get_current_win()
           end
         end,
