@@ -17,6 +17,7 @@ Personal dotfiles managed by GNU Stow.
 - Commit your changes appropriately
 - Before implementing a difficult or challenging feature, look up
   existing solutions; it's usually cheaper than hand-rolling.
+- Your harness will automatically ask user a question if try to `git push`
 
 ## Agent cooperation
 - If needed, create a separate worktree if the one you're on is taken by an active agent 
