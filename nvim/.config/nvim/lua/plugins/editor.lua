@@ -79,6 +79,17 @@ return {
   "tpope/vim-surround",
   "tpope/vim-repeat",
 
+  -- The indented block the cursor is in: [i / ]i jump to its header (def, if, ...) / last line,
+  -- ii / ai select it without / with the header (dii, vai), and a line marks it
+  {
+    "nvim-mini/mini.indentscope",
+    version = "*",
+    event = { "BufReadPost", "BufNewFile" },
+    -- only the header counts as the block's border: ]i stays inside the block, not on the line
+    -- after it (Python has no closing line like `end` or `}`)
+    opts = { options = { border = "top" } },
+  },
+
   -- Popup listing available keybindings after you press a prefix (e.g. <leader>, g, z)
   {
     "folke/which-key.nvim",

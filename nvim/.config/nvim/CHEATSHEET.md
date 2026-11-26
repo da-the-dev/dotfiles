@@ -66,6 +66,9 @@ Each tab page (`:tabnew`, `gt` / `gT`) has its own buffers. `:ScopeMoveBuf 2` mo
 | `]d` / `[d` * | Next / previous problem |
 | `<C-w>d` * | Show the problem under the cursor |
 | `gcc` *, `gc` * | Comment line, selection |
+| `[i` / `]i` | Top (`def`, `if`, ...) / last line of the indented block (the marked one) |
+| `ii` / `ai` | That block without / with its top line (`dii`, `vai`) |
+| `van`, then `an` * | Select the code around the cursor, bigger each press; `o` * jumps between its ends |
 | `<leader>cf` | Format file / selection |
 | `<leader>cv` | Choose Python interpreter |
 
