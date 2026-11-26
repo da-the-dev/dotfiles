@@ -5,13 +5,42 @@
 -- (not just closing its window) also works when it's the last window.
 -- Also clear the argument list (`nvim a.py b.py`): it's saved too, and would bring back files
 -- closed since.
+-- Other tabs' buffers are unlisted (scope.nvim), and a session keeps only listed ones: they're
+-- listed for the save and hidden again after it (hide_other_tabs). Not twice in a row, or the
+-- current tab would take them all (leaving a session cleans up, then fires SavePre).
+local relisted = nil
 local function clean_up_for_session()
+  if package.loaded["scope"] and not relisted then
+    vim.cmd("ScopeSaveState") -- bring the current tab's list up to date
+    relisted = {}
+    for _, bufs in pairs(require("scope.core").cache) do
+      for _, b in ipairs(bufs) do
+        if vim.api.nvim_buf_is_valid(b) and not vim.bo[b].buflisted then
+          vim.bo[b].buflisted = true
+          table.insert(relisted, b)
+        end
+      end
+    end
+  end
   vim.cmd("silent! %argdelete")
   for _, b in ipairs(vim.api.nvim_list_bufs()) do
     if vim.bo[b].filetype == "neo-tree" or vim.bo[b].buftype == "terminal" then
       pcall(vim.api.nvim_buf_delete, b, { force = true })
     end
   end
+end
+
+-- Record which tab had which buffers (scope.nvim) in a global the session saves. Run last,
+-- after buffers dropped from the session are gone.
+local function save_tab_buffers()
+  if package.loaded["scope"] then require("scope.session").save_state() end
+end
+
+local function hide_other_tabs()
+  for _, b in ipairs(relisted or {}) do
+    if vim.api.nvim_buf_is_valid(b) then vim.bo[b].buflisted = false end
+  end
+  relisted = nil
 end
 
 -- Is there unsaved work that `action` would lose? If so, say where.
@@ -40,6 +69,7 @@ local function leave_session()
       p.save()
     end
   end
+  hide_other_tabs()
   vim.cmd("silent! tabonly | silent! only | silent! %bwipeout")
   return true
 end
@@ -79,6 +109,10 @@ return {
       vim.opt.sessionoptions:append("globals")
 
       vim.api.nvim_create_autocmd("User", {
+        pattern = "PersistenceSavePost",
+        callback = hide_other_tabs,
+      })
+      vim.api.nvim_create_autocmd("User", {
         pattern = "PersistenceSavePre",
         callback = function()
           clean_up_for_session()
@@ -102,6 +136,7 @@ return {
           if dropped and not kept then
             os.remove(require("persistence").current())
           end
+          save_tab_buffers()
         end,
       })
 
@@ -187,6 +222,7 @@ return {
             return vim.b[vim.api.nvim_win_get_buf(w)].neo_tree_source == "filesystem"
           end)
           clean_up_for_session() -- save() doesn't run the PersistenceSavePre cleanup
+          save_tab_buffers()
           local restore = "require('persistence').load() require('persistence').start()"
           if require("persistence").active() then
             require("persistence").save()
@@ -194,6 +230,7 @@ return {
             vim.cmd("mksession! " .. vim.fn.fnameescape(vim.fn.stdpath("state") .. "/restart.vim"))
             restore = "vim.cmd.source(vim.fn.stdpath('state') .. '/restart.vim') require('persistence').stop()"
           end
+          hide_other_tabs() -- quitting for the restart saves again
           vim.cmd("restart lua vim.cmd('silent! %bwipeout') " .. restore .. (tree_open and " vim.cmd('Neotree show')" or ""))
         end,
         desc = "Restart nvim (keep session)",

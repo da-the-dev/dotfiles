@@ -53,6 +53,7 @@ return {
       })
       require("telescope").load_extension("fzf")
       require("telescope").load_extension("ui-select")
+      require("telescope").load_extension("scope")
     end,
   },
 
@@ -141,6 +142,18 @@ return {
           },
         },
       },
+    },
+  },
+
+  -- Buffers belong to the tab page they were opened in (like VSCode's editor groups): the tab
+  -- bar, <S-h>/<S-l> and <leader>fb show only this tab's. It hides the others by unlisting them;
+  -- sessions keep them through the hooks in editor.lua.
+  {
+    "tiagovla/scope.nvim",
+    lazy = false, -- must track buffers from the start
+    opts = { restore_state = true }, -- after a session loads, put its buffers back in their tabs
+    keys = {
+      { "<leader>fB", "<cmd>Telescope scope buffers<cr>", desc = "Buffers in all tabs" },
     },
   },
 

@@ -10,13 +10,15 @@ This file: `<leader>cc`, type `cheat`.
 |---|---|
 | `<leader>ff` / `<leader>fg` | Find file / text in project |
 | `<leader>fs` / `<leader>fS` | Find symbol in file / project |
-| `<leader>fb` | Find open buffer |
+| `<leader>fb` / `<leader>fB` | Find open buffer (this tab page / all) |
 | `<leader>fk` / `<leader>fh` | Find keymap / help page |
 | `<leader>cc` | Find config file |
 
 In the picker: `<C-n>` / `<C-p>` move, `Enter` open, `<C-v>` / `<C-x>` open in a vertical / horizontal split, `<Esc><Esc>` close.
 
 ## Buffers (the tabs on top)
+Each tab page (`:tabnew`, `gt` / `gT`) has its own buffers. `:ScopeMoveBuf 2` moves the current one to tab page 2.
+
 | Key | Action |
 |---|---|
 | `<S-h>` / `<S-l>` | Previous / next |
