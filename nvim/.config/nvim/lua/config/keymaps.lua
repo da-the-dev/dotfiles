@@ -80,6 +80,7 @@ vim.keymap.set("n", "<leader>rl", function() require("repl").run_statement() end
 vim.keymap.set("x", "<leader>r", function() require("repl").run_selection() end, { desc = "Run selection in REPL" })
 vim.keymap.set("n", "<leader>rn", function() require("repl").restart() end, { desc = "New (fresh) REPL" })
 
--- Leave terminal mode with <Esc><Esc> (single <Esc> still goes to the shell/program);
--- nvim's own <C-\><C-n> works too
+-- Leave terminal mode with <Esc><Esc> (single <Esc> still goes to the shell/program), or <C-q>,
+-- which also works in Claude, where <Esc> interrupts; nvim's own <C-\><C-n> works too
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Leave terminal mode" })
+vim.keymap.set("t", "<C-q>", "<C-\\><C-n>", { desc = "Leave terminal mode" })
