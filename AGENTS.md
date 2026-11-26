@@ -14,6 +14,7 @@ Personal dotfiles managed by GNU Stow.
 - Keep changes minimal and machine-agnostic (no hardcoded
   usernames, hostnames, or absolute paths; use templates/conditionals).
 - Preserve existing behavior unless the task requires otherwise.
+- Commit your changes appropriately
 - Before implementing a difficult or challenging feature, look up
   existing solutions; it's usually cheaper than hand-rolling.
 
