@@ -15,4 +15,6 @@ brew "bash-language-server"
 brew "shellcheck"
 brew "shfmt"
 cask "notunes"
+brew "marksman"
+
 

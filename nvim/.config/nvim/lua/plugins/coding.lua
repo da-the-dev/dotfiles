@@ -77,7 +77,7 @@ return {
           end
         end,
       })
-      vim.lsp.enable({ "basedpyright", "ruff", "clangd", "lua_ls", "bashls" })
+      vim.lsp.enable({ "basedpyright", "ruff", "clangd", "lua_ls", "bashls", "marksman" })
 
       -- gd: go to definition, like <C-]> (stock gd is a text search for a local declaration,
       -- and stays that way in buffers without a language server)
