@@ -21,9 +21,9 @@ vim.opt.langmap = escape(ru) .. ";" .. escape(en)
 
 -- vim.diagnostic.config({ virtual_text = false }) -- toggle to show diagnostic messages at end of line
 
--- Python for nvim's own Python plugins (molten, debugpy), separate from project interpreters. Create with:
+-- Python for nvim's own tools (nbedit's kernel bridge, debugpy), separate from project interpreters. Create with:
 --   uv venv --python 3.13 ~/.local/share/nvim/python-host
---   uv pip install --python ~/.local/share/nvim/python-host/bin/python pynvim jupyter_client requests websocket-client debugpy
+--   uv pip install --python ~/.local/share/nvim/python-host/bin/python jupyter_client debugpy
 local python_host = vim.fn.stdpath("data") .. "/python-host/bin/python"
 if vim.uv.fs_stat(python_host) then
   vim.g.python3_host_prog = python_host

@@ -20,6 +20,9 @@ require("lazy").setup({
   -- every file in lua/plugins/ returns a list of plugin specs
   spec = { { import = "plugins" } },
   install = { colorscheme = { "vscode", "default" } },
+  -- plugins marked `dev = true` load from a checkout in ~/Documents/PROJECTS when there is one,
+  -- else from GitHub as usual
+  dev = { path = "~/Documents/PROJECTS", patterns = {}, fallback = true },
   -- lazy's partial reload of plugin specs is unreliable; use ZR to apply config changes
   change_detection = { enabled = false },
 })

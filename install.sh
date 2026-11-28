@@ -158,14 +158,11 @@ case "$(uname -s)" in
   *) warn "unsupported OS: $(uname -s)"; exit 1 ;;
 esac
 
-log "jupytext"
-uv tool install -q jupytext
-
 install_utftex || warn "utftex not installed: math in markdown stays as source in nvim"
 
-log "nvim python host (molten, debugpy): $NVIM_DATA/python-host"
+log "nvim python host (nbedit's kernel bridge, debugpy): $NVIM_DATA/python-host"
 [ -x "$NVIM_DATA/python-host/bin/python" ] || uv venv -q --python 3.13 "$NVIM_DATA/python-host"
-uv pip install -q --python "$NVIM_DATA/python-host/bin/python" pynvim jupyter_client requests websocket-client debugpy
+uv pip install -q --python "$NVIM_DATA/python-host/bin/python" jupyter_client debugpy
 
 log "linking configs: ${packages[*]}"
 # git identity lives in ~/.gitconfig (per machine, not in dotfiles). It must exist: otherwise
