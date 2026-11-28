@@ -100,17 +100,31 @@ Uses the interpreter from `<leader>cv` (IPython if installed there). After switc
 | `<leader>rn` | Fresh REPL |
 
 ## Notebooks
+A `.ipynb` opens as Python with `# %%` cells; saved outputs show under them, markdown is rendered.
+Saving writes a normal notebook (outputs included). A kernel starts on the first run, with the
+`<leader>cv` interpreter (needs ipykernel).
+
 | Key | Action |
 |---|---|
-| `<leader>ji` / `<leader>jI` | Start kernel / pick or connect |
-| `<leader>jj` / `<leader>jc` | Run cell and go to next / run cell |
+| `<leader>jj` / `<leader>jc` | Run cell and go to next (adds a cell at the end) / run cell |
 | `<leader>ja` | Run all |
 | `<leader>ju` / `<leader>jb` | Run above / this cell and below |
-| `<leader>jl`, `<leader>j` in visual mode | Run line, selection |
+| `<leader>jl`, `<leader>j` in visual mode | Run line, selection (output goes to its cell) |
 | `]j` / `[j` | Next / previous cell |
-| `<leader>jo` / `<leader>jh` / `<leader>jd` | Open / hide / clear output |
-| `<leader>jp` | Open plot in Preview |
+| `ij` / `aj` | Text objects: inside the cell / the whole cell (`daj`, `yaj`, `vij`) |
+| `<leader>jn` / `<leader>jN` | New cell below / above |
+| `<leader>jm` / `<leader>js` | Code ↔ markdown cell / split the cell at the cursor line |
+| `<leader>jo` | All of the cell's output in a split |
+| `<leader>jp` | Open the cell's image (or HTML output) outside nvim |
+| `<leader>jd` / `<leader>jD` | Clear cell output / all outputs |
+| `<leader>jK` / `<leader>jv` | Kernel docs for the name under the cursor / variables panel |
+| `<leader>ji` / `<leader>jI` | Start kernel / pick its interpreter |
 | `<leader>jx` / `<leader>jR` / `<leader>jk` | Interrupt / restart / stop kernel |
+
+- A `# %%` line typed by hand starts a cell too (`# %% [markdown]` for markdown); `daj` deletes one.
+- `input()` asks in the command line. `:Nbedit` has the same actions as commands.
+- The statusline shows the kernel (`kernel: david idle`). With a kernel running, completion also
+  offers what it knows (shown as "Kernel").
 
 ## Markdown
 | Key | Action |

@@ -1,7 +1,45 @@
--- Jupyter notebooks: jupytext opens .ipynb as a Python script with `# %%` cell markers,
--- molten runs cells in a Jupyter kernel and shows output below them.
--- Needs: `jupytext` CLI (uv tool install jupytext), nvim's python host (see config/options.lua),
--- and ipykernel in the project's interpreter.
+-- Jupyter notebooks. With the nbedit checkout (~/Documents/PROJECTS/nbedit.nvim): a .ipynb opens
+-- as a Python buffer with `# %%` cells, saved outputs show under them, markdown is rendered, and
+-- cells run in a kernel. Without it: jupytext converts the notebook, molten runs the cells.
+-- Needs: nvim's python host with jupyter_client (see config/options.lua), ipykernel in the
+-- project's interpreter; and for the old setup the `jupytext` CLI (uv tool install jupytext).
+
+local nbedit_dir = vim.fn.expand("~/Documents/PROJECTS/nbedit.nvim")
+local use_nbedit = vim.uv.fs_stat(nbedit_dir) ~= nil
+
+-- nbedit maps no keys: these are the same <leader>j keys as with molten, for the notebook's buffer
+local function nbedit_keys(buf)
+  local nb = require("nbedit")
+  local function map(mode, lhs, rhs, desc)
+    vim.keymap.set(mode, lhs, rhs, { buffer = buf, desc = desc })
+  end
+  map("n", "<leader>ji", function() nb.start() end, "Start kernel (current interpreter)")
+  map("n", "<leader>jI", nb.select_kernel, "Start kernel (pick interpreter)")
+  map("n", "<leader>jj", function() nb.run_cell({ next = true }) end, "Run cell and go to next")
+  map("n", "<leader>jc", function() nb.run_cell() end, "Run cell")
+  map("n", "<leader>ja", nb.run_all, "Run all cells")
+  map("n", "<leader>ju", nb.run_above, "Run cells above")
+  map("n", "<leader>jb", nb.run_below, "Run this cell and below")
+  map("n", "<leader>jl", nb.run_line, "Run line")
+  map("x", "<leader>j", nb.run_selection, "Run selection")
+  map("n", "<leader>jo", nb.show_output, "Show all output")
+  map("n", "<leader>jd", nb.clear_output, "Clear cell output")
+  map("n", "<leader>jD", nb.clear_all, "Clear all outputs")
+  map("n", "<leader>jp", nb.open_external, "Open image / HTML output")
+  map("n", "<leader>jx", nb.interrupt, "Interrupt kernel")
+  map("n", "<leader>jR", nb.restart, "Restart kernel")
+  map("n", "<leader>jk", nb.stop, "Stop kernel")
+  map("n", "]j", function() nb.goto_cell(vim.v.count1) end, "Next cell")
+  map("n", "[j", function() nb.goto_cell(-vim.v.count1) end, "Previous cell")
+  map({ "x", "o" }, "ij", function() nb.select_cell(true) end, "Inside cell")
+  map({ "x", "o" }, "aj", function() nb.select_cell(false) end, "Cell with its marker")
+  map("n", "<leader>jn", function() nb.add_cell("below") end, "New cell below")
+  map("n", "<leader>jN", function() nb.add_cell("above") end, "New cell above")
+  map("n", "<leader>jm", nb.toggle_markdown, "Code / markdown cell")
+  map("n", "<leader>jK", nb.inspect, "Kernel docs for the name under the cursor")
+  map("n", "<leader>jv", nb.toggle_variables, "Variables panel")
+  map("n", "<leader>js", nb.split_cell, "Split cell at cursor")
+end
 
 -- Cell = lines between `# %%` markers. Returns first/last line of the cell under the cursor.
 local function cell_range()
@@ -84,7 +122,7 @@ local images_supported = #vim.api.nvim_list_uis() > 0
   and (not vim.env.TMUX or vim.trim(vim.fn.system({ "tmux", "show", "-gv", "allow-passthrough" })) ~= "off")
 
 return {
-  -- Images in the terminal via Ghostty's (kitty) graphics protocol: molten plots, and
+  -- Images in the terminal via Ghostty's (kitty) graphics protocol: notebook outputs, and
   -- images in markdown files. Needs ImageMagick (brew install imagemagick).
   {
     "3rd/image.nvim",
@@ -104,7 +142,39 @@ return {
   },
 
   {
+    dir = nbedit_dir,
+    name = "nbedit.nvim",
+    cond = use_nbedit,
+    lazy = false, -- must be set up before a .ipynb is opened
+    opts = {
+      python = function() return require("python_env").current() end, -- the <leader>cv interpreter
+      host_python = vim.g.python3_host_prog,
+      hints = { output = "<leader>jo", image = "<leader>jp", html = "<leader>jp" },
+      on_attach = nbedit_keys,
+    },
+    config = function(_, opts)
+      require("nbedit").setup(opts)
+      -- A finished cell's outputs are a change that typing didn't make, so autosave
+      -- (config/autocmds.lua) doesn't see it: save them the same way, 500ms later, not in insert mode
+      local timers = {}
+      vim.api.nvim_create_autocmd("User", {
+        pattern = "NbeditOutputs",
+        callback = function(ev)
+          local buf = ev.data.buf
+          timers[buf] = timers[buf] or vim.uv.new_timer()
+          timers[buf]:stop()
+          timers[buf]:start(500, 0, vim.schedule_wrap(function()
+            if not vim.api.nvim_buf_is_valid(buf) or vim.fn.mode():match("^i") then return end
+            vim.api.nvim_buf_call(buf, function() vim.cmd("silent! lockmarks update") end)
+          end))
+        end,
+      })
+    end,
+  },
+
+  {
     "GCBallesteros/jupytext.nvim",
+    cond = not use_nbedit,
     lazy = false, -- must be set up before a .ipynb is opened
     -- "percent" = `# %%` cells, `# %% [markdown]` for markdown; same format VSCode understands
     opts = { style = "percent" },
@@ -112,6 +182,7 @@ return {
 
   {
     "benlubas/molten-nvim",
+    cond = not use_nbedit,
     version = "^1.0.0",
     lazy = false,
     build = ":UpdateRemotePlugins", -- registers molten's commands with nvim's python host

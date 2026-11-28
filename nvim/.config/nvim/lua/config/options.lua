@@ -29,6 +29,12 @@ if vim.uv.fs_stat(python_host) then
   vim.g.python3_host_prog = python_host
 end
 
--- Statusline: nvim's default, plus the Python interpreter on the right (in Python buffers)
+-- Statusline: nvim's default, plus on the right a notebook's kernel and the Python interpreter
+-- (in Python buffers). The kernel part only when nbedit is loaded (see lua/plugins/notebooks.lua).
+function _G.nbedit_status()
+  local nbedit = package.loaded["nbedit"]
+  local ok, s = pcall(function() return nbedit and nbedit.statusline() or "" end)
+  return ok and s ~= "" and ("kernel: " .. s .. "  ") or ""
+end
 local default_statusline = vim.api.nvim_get_option_info2("statusline", {}).default
-vim.o.statusline = default_statusline:gsub("%%=", "%%=%%{v:lua.require'python_env'.status()}", 1)
+vim.o.statusline = default_statusline:gsub("%%=", "%%=%%{v:lua.nbedit_status()}%%{v:lua.require'python_env'.status()}", 1)

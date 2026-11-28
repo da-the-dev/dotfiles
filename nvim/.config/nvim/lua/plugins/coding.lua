@@ -145,9 +145,16 @@ return {
       },
       completion = { documentation = { auto_show = true } },
       sources = {
-        default = { "lazydev", "lsp", "path", "snippets", "buffer" },
+        -- "nbedit" (a notebook's running kernel) only when nbedit is loaded: blink loads every
+        -- listed provider's module, also ones that turn out disabled
+        default = function()
+          local list = { "lazydev", "lsp", "path", "snippets", "buffer" }
+          if package.loaded["nbedit"] then table.insert(list, 3, "nbedit") end
+          return list
+        end,
         providers = {
           lazydev = { name = "LazyDev", module = "lazydev.integrations.blink", score_offset = 100 },
+          nbedit = { name = "Kernel", module = "nbedit.blink" },
         },
       },
     },
