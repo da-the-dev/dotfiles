@@ -15,9 +15,13 @@ vim.keymap.set("n", "<leader>gg", function()
   vim.fn.jobstart({ "lazygit" }, {
     term = true,
     on_exit = function()
-      if vim.api.nvim_buf_is_valid(buf) then
-        vim.api.nvim_buf_delete(buf, { force = true })
+      if not vim.api.nvim_buf_is_valid(buf) then return end
+      -- close its tab first: other tabs' buffers are unlisted (scope.nvim), and deleting a tab's
+      -- only listed buffer leaves an empty one in its window instead of closing the tab
+      for _, w in ipairs(vim.fn.win_findbuf(buf)) do
+        if #vim.api.nvim_list_wins() > 1 then vim.api.nvim_win_close(w, true) end
       end
+      vim.api.nvim_buf_delete(buf, { force = true })
     end,
   })
   -- lazygit uses <Esc> itself: don't make it wait for the <Esc><Esc> mapping below
