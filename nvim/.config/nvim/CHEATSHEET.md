@@ -47,12 +47,29 @@ Each tab page (`:tabnew`, `gt` / `gT`) has its own buffers. `:ScopeMoveBuf 2` mo
 | `<leader>gg` | Lazygit |
 
 - **Explorer:** `a` add, `r` rename, `d` delete, `c` copy, `m` move, `s` open in a vertical split, `H` show hidden files, `?` all keys.
-- **Outline:** `Enter` jumps to the symbol.
+- **Outline:** see below.
 - **Claude:** `<C-h>` goes back to the code, `<C-q>` to leave or scroll, `i` to type again. Scroll with the mouse wheel or `Fn+↑` / `Fn+↓`; `<C-o>` opens the full conversation (`/` searches, `<C-o>` closes). If it looks garbled: `<C-l>` while typing in it.
 - **REPL:** `<C-h>` goes back to the code, `<Esc><Esc>` or `<C-q>` to scroll, `i` to type again.
 - **Terminal:** `<Esc><Esc>` or `<C-q>` to leave or scroll, `i` to type again.
 
 `<C-.>` and `` <C-`> `` also work while typing in a panel; `<leader>` keys don't.
+
+### Outline
+`<leader>o` lists the file's classes, functions and variables (in Markdown: its headings) on the
+right, and highlights the one the cursor is in. It comes from the language server, so it works in
+Python (notebooks too), Lua, C/C++, shell and Markdown; elsewhere it says "No client found" (also
+right after opening a file, before the server is up: `R` in the outline).
+It opens without taking the cursor: `<C-l>` goes to it, `<C-h>` back.
+
+| Key (in the outline) | Action |
+|---|---|
+| `Enter` or `o` | Jump to the symbol (the cursor goes back to the code) |
+| `<Space>` / `z` | Unfold or fold one (e.g. a class's methods) / fold all |
+| `r` | Rename the symbol everywhere (like `grn`) |
+| `R` / `q` / `?` | Refresh / close / all keys |
+
+Without the sidebar: `<leader>fs` finds a symbol by name, and `gO` * lists headings in Markdown
+and help files.
 
 ## Code
 | Key | Action |
