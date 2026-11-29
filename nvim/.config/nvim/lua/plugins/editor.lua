@@ -85,6 +85,14 @@ return {
     "nvim-mini/mini.indentscope",
     version = "*",
     event = { "BufReadPost", "BufNewFile" },
+    init = function()
+      -- the line only in files: not in terminals (Claude, lazygit, ...), the outline, help, ...
+      vim.api.nvim_create_autocmd({ "TermOpen", "FileType", "BufWinEnter" }, {
+        callback = function(args)
+          if vim.bo[args.buf].buftype ~= "" then vim.b[args.buf].miniindentscope_disable = true end
+        end,
+      })
+    end,
     -- only the header counts as the block's border: ]i stays inside the block, not on the line
     -- after it (Python has no closing line like `end` or `}`)
     opts = { options = { border = "top" } },
