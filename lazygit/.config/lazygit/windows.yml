@@ -1,0 +1,9 @@
+# Windows only, added to config.yml by nvim's <leader>gg (LG_CONFIG_FILE).
+# Lazygit runs editor commands with cmd.exe, which can't run the nvim-remote preset's sh syntax.
+# Same commands, for cmd.exe: quit lazygit, then open the file in the nvim it runs in.
+os:
+  edit: 'nvim --server "%NVIM%" --remote-send "q" && nvim --server "%NVIM%" --remote-tab {{filename}}'
+  editAtLine: 'nvim --server "%NVIM%" --remote-send "q" && nvim --server "%NVIM%" --remote-tab {{filename}} && nvim --server "%NVIM%" --remote-send ":{{line}}<CR>"'
+  editAtLineAndWait: 'nvim +{{line}} {{filename}}'
+  openDirInEditor: 'nvim --server "%NVIM%" --remote-send "q" && nvim --server "%NVIM%" --remote-tab {{dir}}'
+  editInTerminal: false

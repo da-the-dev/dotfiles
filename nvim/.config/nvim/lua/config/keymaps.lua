@@ -14,6 +14,11 @@ vim.keymap.set("n", "<leader>gg", function()
   local buf = vim.api.nvim_get_current_buf()
   vim.fn.jobstart({ "lazygit" }, {
     term = true,
+    -- Windows: lazygit runs editor commands with cmd.exe, which can't run its nvim-remote preset;
+    -- windows.yml has the same commands for cmd.exe
+    env = vim.fn.has("win32") == 1 and vim.env.LOCALAPPDATA and {
+      LG_CONFIG_FILE = vim.env.LOCALAPPDATA .. "\\lazygit\\config.yml," .. vim.env.LOCALAPPDATA .. "\\lazygit\\windows.yml",
+    } or nil,
     on_exit = function()
       if not vim.api.nvim_buf_is_valid(buf) then return end
       -- close its tab first: other tabs' buffers are unlisted (scope.nvim), and deleting a tab's
@@ -42,7 +47,15 @@ local panel = require("panel")
 local terminal = panel(function()
   vim.cmd("botright split")
   vim.api.nvim_win_set_height(0, math.floor(vim.o.lines * 0.3))
-end, vim.cmd.terminal)
+end, function()
+  -- Windows: PowerShell 7 if installed, not nvim's default cmd.exe (only here: 'shell' stays
+  -- cmd.exe, which plugins expect)
+  if vim.fn.has("win32") == 1 and vim.fn.executable("pwsh") == 1 then
+    vim.cmd.terminal("pwsh -NoLogo")
+  else
+    vim.cmd.terminal()
+  end
+end)
 vim.keymap.set({ "n", "t" }, "<C-`>", terminal.toggle, { desc = "Toggle terminal" })
 vim.keymap.set("n", "<leader>t", terminal.toggle, { desc = "Toggle terminal" })
 

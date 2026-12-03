@@ -24,9 +24,16 @@ vim.opt.langmap = escape(ru) .. ";" .. escape(en)
 -- Python for nvim's own tools (nbedit's kernel bridge, debugpy), separate from project interpreters. Create with:
 --   uv venv --python 3.13 ~/.local/share/nvim/python-host
 --   uv pip install --python ~/.local/share/nvim/python-host/bin/python jupyter_client debugpy
-local python_host = vim.fn.stdpath("data") .. "/python-host/bin/python"
+-- (Windows: install.ps1 makes it, with the interpreter at Scripts\python.exe)
+local python_host = vim.fn.stdpath("data") .. "/python-host/" .. (vim.fn.has("win32") == 1 and "Scripts/python.exe" or "bin/python")
 if vim.uv.fs_stat(python_host) then
   vim.g.python3_host_prog = python_host
+end
+
+-- Windows: treesitter parsers are compiled by the tree-sitter CLI, which looks for Visual Studio's
+-- compiler unless CC names another one; install.ps1 installs MinGW's gcc
+if vim.fn.has("win32") == 1 and not vim.env.CC and vim.fn.executable("gcc") == 1 then
+  vim.env.CC = "gcc"
 end
 
 -- Statusline: nvim's default, plus on the right a notebook's kernel and the Python interpreter

@@ -3,6 +3,29 @@
 Personal configs, linked into `~/.config` with GNU Stow. `./install.sh` sets up a machine.
 Keys: [nvim cheatsheet](nvim/.config/nvim/CHEATSHEET.md).
 
+## Windows
+
+nvim, lazygit and git only, installed with [Scoop](https://scoop.sh) (no admin rights needed):
+
+```powershell
+git clone <this repo> $HOME\dotfiles   # or: scoop install git first
+powershell -ExecutionPolicy Bypass -File $HOME\dotfiles\install.ps1
+```
+
+- Configs are linked with directory junctions (symlinks would need admin rights or Developer
+  Mode): `%LOCALAPPDATA%\nvim`, `%LOCALAPPDATA%\lazygit`, `~\.config\git`. Changes to the repo
+  apply right away; new or removed files need no relinking.
+- Parsers and telescope's fuzzy matcher are compiled with MinGW's gcc (`CC=gcc`, set by the nvim
+  config), not Visual Studio.
+- The terminal panel runs PowerShell 7 (`pwsh`); nvim's own `'shell'` stays `cmd.exe`.
+- Not on Windows: images in notebooks and markdown (Windows Terminal has no kitty graphics;
+  `<leader>jp` opens them), math in markdown (utftex), tmux, and the macOS-only packages.
+- Windows Terminal: set the font to *JetBrainsMono Nerd Font* (installed by the script), or the
+  icons show as boxes.
+- If `python` opens the Microsoft Store: Settings > Apps > Advanced app settings > App execution
+  aliases, turn off `python.exe` and `python3.exe`.
+- Update the tools: `$env:UPDATE=1; .\install.ps1`.
+
 # Maintenance
 
 ## ZoomIt (macOS)

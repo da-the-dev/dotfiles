@@ -8,6 +8,10 @@ local M = {}
 local store = vim.fn.stdpath("data") .. "/python-interpreters.json"
 local base_path = vim.env.PATH
 local root_markers = { "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "Pipfile", ".git" }
+-- Windows: venvs keep the interpreter in Scripts\, PATH is separated by ";", and there's no python3
+local win = vim.fn.has("win32") == 1
+local venv_python = win and "Scripts/python.exe" or "bin/python"
+local path_python = win and "python.exe" or "python3"
 
 local cache -- saved choices, read from disk once
 
@@ -35,7 +39,7 @@ end
 local function project_venvs(root)
   local found = {}
   for _, name in ipairs({ ".venv", "venv" }) do
-    local p = root .. "/" .. name .. "/bin/python"
+    local p = root .. "/" .. name .. "/" .. venv_python
     if vim.fn.executable(p) == 1 then
       table.insert(found, p)
     end
@@ -66,14 +70,15 @@ end
 
 --- Interpreter for the current buffer's project (falls back to python3 on PATH)
 function M.current()
-  return M.resolve(current_root()) or vim.fn.exepath("python3")
+  return M.resolve(current_root()) or vim.fn.exepath(path_python)
 end
 
 --- Make nvim's environment match the interpreter (like VSCode activating it in terminals)
 function M.activate(python)
   local venv = python and venv_of(python)
   vim.env.VIRTUAL_ENV = venv
-  vim.env.PATH = venv and (venv .. "/bin:" .. base_path) or base_path
+  local bin = venv and (win and (venv .. "/Scripts"):gsub("/", "\\") .. ";" or venv .. "/bin:")
+  vim.env.PATH = venv and (bin .. base_path) or base_path
 end
 
 local versions = {} -- python path -> "3.12.4"
@@ -136,8 +141,8 @@ function M.pick()
       add(py.path, "uv    " .. py.version)
     end
   end
-  for dir in base_path:gmatch("[^:]+") do
-    add(dir .. "/python3", "PATH  python3")
+  for dir in base_path:gmatch(win and "[^;]+" or "[^:]+") do
+    add(dir .. "/" .. path_python, "PATH  " .. path_python)
   end
 
   local current = M.current()

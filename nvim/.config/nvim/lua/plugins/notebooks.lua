@@ -38,8 +38,10 @@ local function nbedit_keys(buf)
 end
 
 -- image.nvim needs ImageMagick and a terminal to draw in: not headless (scripts), and inside tmux
--- only with allow-passthrough on. Otherwise it's disabled instead of erroring; <leader>jp still works.
+-- only with allow-passthrough on. Not on Windows: Windows Terminal has no kitty graphics.
+-- Otherwise it's disabled instead of erroring; <leader>jp still works.
 local images_supported = #vim.api.nvim_list_uis() > 0
+  and vim.fn.has("win32") == 0
   and (vim.fn.executable("magick") == 1 or vim.fn.executable("convert") == 1)
   and (not vim.env.TMUX or vim.trim(vim.fn.system({ "tmux", "show", "-gv", "allow-passthrough" })) ~= "off")
 
