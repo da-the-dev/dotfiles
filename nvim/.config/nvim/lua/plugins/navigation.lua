@@ -90,6 +90,22 @@ return {
     opts = {
       sources = { "filesystem", "buffers", "git_status", "document_symbols" }, -- defaults + outline
       document_symbols = { follow_cursor = true }, -- outline highlights the symbol the cursor is in
+      event_handlers = {
+        -- neo-tree opens files with :buffer, which (unlike :edit) doesn't reuse the empty [No Name]
+        -- buffer nvim starts with, so that stayed in the tab bar (neo-tree issue #2114). Drop it.
+        {
+          event = "file_opened",
+          handler = function()
+            local b = vim.fn.bufnr("#")
+            if b > 0 and b ~= vim.api.nvim_get_current_buf() and vim.bo[b].buflisted and vim.bo[b].buftype == ""
+              and vim.api.nvim_buf_get_name(b) == "" and not vim.bo[b].modified
+              and vim.api.nvim_buf_line_count(b) == 1 and vim.api.nvim_buf_get_lines(b, 0, 1, false)[1] == ""
+              and #vim.fn.win_findbuf(b) == 0 then
+              vim.api.nvim_buf_delete(b, {})
+            end
+          end,
+        },
+      },
       -- show dotfiles (e.g. .config/) but hide .git; .gitignore'd files stay hidden
       filesystem = {
         filtered_items = {
