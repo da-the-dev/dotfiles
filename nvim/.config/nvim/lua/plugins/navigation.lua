@@ -33,18 +33,21 @@ return {
       },
     },
     config = function()
-      -- include hidden files and .gitignore, but skip .git
+      -- include hidden files and .gitignore, but skip .git and folders of installed packages and
+      -- caches. Those are skipped by name: rg only reads .gitignore inside a git repo, so a
+      -- project that isn't one had all of .venv listed.
+      local skip = "!{.git,.venv,venv,node_modules,__pycache__,.mypy_cache,.pytest_cache,.ruff_cache}"
       require("telescope").setup({
         defaults = {
           vimgrep_arguments = {
             "rg", "--color=never", "--no-heading", "--with-filename",
             "--line-number", "--column", "--smart-case",
-            "--hidden", "--glob", "!**/.git/*",
+            "--hidden", "--glob", skip,
           },
         },
         pickers = {
           find_files = {
-            find_command = { "rg", "--files", "--hidden", "--glob", "!**/.git/*" },
+            find_command = { "rg", "--files", "--hidden", "--glob", skip },
           },
         },
         extensions = {
