@@ -256,4 +256,25 @@ return {
       },
     },
   },
+
+  -- Log files: colors from the ANSI codes programs write for terminals (^[[34m ...), codes hidden
+  {
+    "m00qek/baleia.nvim", -- no version: the last release (2024) predates nvim 0.12
+    lazy = true,
+    init = function()
+      vim.api.nvim_create_autocmd("BufReadPost", {
+        pattern = "*.log",
+        callback = function(args)
+          -- Keep the codes in the text: by default baleia removes them, and autosave would then
+          -- write the log without them. Hidden instead; they show in insert mode.
+          local baleia = require("baleia").setup({ strip_ansi_codes = false })
+          baleia.once(args.buf) -- the text now
+          baleia.automatically(args.buf) -- lines added later (the file reloads when it grows)
+          vim.cmd([[syntax match AnsiCode /\e\[[0-9;]*[A-Za-z]/ conceal]])
+          vim.opt_local.conceallevel = 2
+          vim.opt_local.concealcursor = "nvc"
+        end,
+      })
+    end,
+  },
 }
