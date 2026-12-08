@@ -92,6 +92,21 @@ and help files.
 - **Completion:** `Tab` or `Enter` accept, `<C-n>` / `<C-p>` select, `<C-Space>` open, `<C-e>` close (then `Enter` makes a new line).
 - **Surround:** `ysiw"` add quotes around a word, `cs"'` change `"` to `'`, `ds"` remove.
 
+## Git
+Changed lines are marked in the sign column. For commits, branches and the rest: `<leader>gg` (lazygit).
+
+| Key | Action |
+|---|---|
+| `]c` / `[c` | Next / previous change (in a diff: the stock ones *) |
+| `<leader>ghp` / `<leader>ghs` / `<leader>ghr` | Preview / stage (again: unstage) / reset the change under the cursor; on a selection, its lines |
+| `ih` | The change as a text object (`vih`, `dih`) |
+| `<leader>gb` | Who changed this line, and the commit |
+| `<leader>gd` | Diff of uncommitted changes, all files |
+| `<leader>gD` | Diff of this branch against the default branch (what a PR shows) |
+| `<leader>gf` / `<leader>gF` | History of this file / of the branch |
+
+In a diff: `<Tab>` / `<S-Tab>` next / previous file, `-` in the file list stages a file, `g?` all keys, `q` close.
+
 ## Debug
 | Key | Action |
 |---|---|

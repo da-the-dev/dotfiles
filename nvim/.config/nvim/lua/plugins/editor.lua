@@ -1,8 +1,8 @@
 -- Editing helpers, keybinding hints, sessions
 
--- Before a session is saved: remove neo-tree and terminal (e.g. lazygit) buffers, which a
--- session would restore as broken placeholders / respawned processes. Deleting the buffer
--- (not just closing its window) also works when it's the last window.
+-- Before a session is saved: remove neo-tree, neotest, diffview and terminal (e.g. lazygit)
+-- buffers, which a session would restore as broken placeholders / respawned processes.
+-- Deleting the buffer (not just closing its window) also works when it's the last window.
 -- Also clear the argument list (`nvim a.py b.py`): it's saved too, and would bring back files
 -- closed since.
 -- Other tabs' buffers are unlisted (scope.nvim), and a session keeps only listed ones: they're
@@ -23,6 +23,16 @@ local function clean_up_for_session()
     end
   end
   vim.cmd("silent! %argdelete")
+  -- diffview's tabs would come back as empty windows
+  if package.loaded["diffview"] then
+    local lib = require("diffview.lib")
+    for _, view in ipairs(vim.list_slice(lib.views)) do
+      pcall(function()
+        view:close()
+        lib.dispose_view(view)
+      end)
+    end
+  end
   for _, b in ipairs(vim.api.nvim_list_bufs()) do
     local ft = vim.bo[b].filetype
     if ft == "neo-tree" or ft:match("^neotest%-") or vim.bo[b].buftype == "terminal" then
@@ -108,6 +118,7 @@ return {
         { "<leader>f", group = "find" },
         { "<leader>b", group = "buffer" },
         { "<leader>g", group = "git" },
+        { "<leader>gh", group = "hunk" },
         { "<leader>j", group = "jupyter" },
         { "<leader>c", group = "code" },
         { "<leader>d", group = "debug" },
