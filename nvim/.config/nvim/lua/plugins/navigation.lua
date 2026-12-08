@@ -26,6 +26,9 @@ return {
       -- symbols (functions, classes, ...) come from the language server
       { "<leader>fs", function() require("telescope.builtin").lsp_document_symbols() end, desc = "Symbols in this file" },
       { "<leader>fS", function() require("telescope.builtin").lsp_dynamic_workspace_symbols() end, desc = "Symbols in project" },
+      -- problems (errors, warnings) from language servers, linters and test results
+      { "<leader>cd", function() require("telescope.builtin").diagnostics() end, desc = "Problems in open files" },
+      { "<leader>cD", function() require("telescope.builtin").diagnostics({ bufnr = 0 }) end, desc = "Problems in this file" },
       {
         "<leader>cc",
         function() require("telescope.builtin").find_files({ cwd = vim.fn.stdpath("config"), prompt_title = "Config files" }) end,

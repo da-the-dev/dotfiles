@@ -86,7 +86,8 @@ and help files.
 | `[i` / `]i` | Top (`def`, `if`, ...) / last line of the indented block (the marked one) |
 | `ii` / `ai` | That block without / with its top line (`dii`, `vai`) |
 | `van`, then `an` * | Select the code around the cursor, bigger each press; `o` * jumps between its ends |
-| `<leader>cf` | Format file / selection |
+| `<leader>cf` | Format file / selection (Python: also ruff's fixes, e.g. sorts imports and removes unused ones) |
+| `<leader>cd` / `<leader>cD` | List problems in all open files / this file |
 | `<leader>cv` | Choose Python interpreter |
 
 - **Completion:** `Tab` or `Enter` accept, `<C-n>` / `<C-p>` select, `<C-Space>` open, `<C-e>` close (then `Enter` makes a new line).

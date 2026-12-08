@@ -121,6 +121,34 @@ return {
       })
     end,
   },
+  -- Formatting on <leader>cf (not on save: autosave would reformat while you type). Each language's
+  -- own tool where there is one, else the language server (Lua: lua_ls, C/C++: clangd, YAML, JSON,
+  -- TOML: their servers). A selection formats only those lines (with the language server).
+  {
+    "stevearc/conform.nvim",
+    version = "*",
+    keys = {
+      {
+        "<leader>cf",
+        function() require("conform").format({ timeout_ms = 3000, lsp_format = "fallback" }) end,
+        mode = { "n", "x" },
+        desc = "Format file / selection",
+      },
+    },
+    opts = {
+      formatters_by_ft = {
+        -- ruff's autofixes first (the project's rules: sorted imports with "I", pyupgrade with
+        -- "UP", but also removing unused imports), then ruff format
+        python = { "ruff_fix", "ruff_format" },
+        sh = { "shfmt" },
+        bash = { "shfmt" },
+        terraform = { "terraform_fmt" },
+        ["terraform-vars"] = { "terraform_fmt" },
+        hcl = { "terraform_fmt" },
+      },
+    },
+  },
+
   -- Teaches lua_ls about the nvim API (vim.*) when editing nvim config
   {
     "folke/lazydev.nvim",
