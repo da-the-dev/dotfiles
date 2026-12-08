@@ -24,7 +24,8 @@ local function clean_up_for_session()
   end
   vim.cmd("silent! %argdelete")
   for _, b in ipairs(vim.api.nvim_list_bufs()) do
-    if vim.bo[b].filetype == "neo-tree" or vim.bo[b].buftype == "terminal" then
+    local ft = vim.bo[b].filetype
+    if ft == "neo-tree" or ft:match("^neotest%-") or vim.bo[b].buftype == "terminal" then
       pcall(vim.api.nvim_buf_delete, b, { force = true })
     end
   end
@@ -110,6 +111,7 @@ return {
         { "<leader>j", group = "jupyter" },
         { "<leader>c", group = "code" },
         { "<leader>d", group = "debug" },
+        { "<leader>T", group = "test" },
         { "<leader>r", group = "repl" },
         { "<leader>q", group = "session" },
       },

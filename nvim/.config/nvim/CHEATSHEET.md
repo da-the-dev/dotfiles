@@ -106,6 +106,18 @@ and help files.
 | `<leader>dl` / `<leader>dt` | Re-run last / debug Python test under cursor |
 | `<leader>du` / `<leader>dw` / `<leader>dr` | Panel / watch expression / REPL |
 
+## Tests
+pytest with the `<leader>cv` interpreter. Tests marked `integration` are skipped here; run those
+from a terminal. Results show in the sign column, and failures as problems at the failing line.
+
+| Key | Action |
+|---|---|
+| `<leader>Tn` / `<leader>Tf` / `<leader>Tl` | Run nearest test / file / last run again |
+| `<leader>Td` / `<leader>Tq` | Debug nearest test (stops at breakpoints) / stop the run |
+| `]T` / `[T` | Next / previous failed test |
+| `<leader>To` / `<leader>TO` | Output of the test under the cursor / of all runs (`q` closes) |
+| `<leader>Ts` | Summary panel (`r` run, `o` output, `i` jump to test, `?` all keys) |
+
 ## Python REPL
 Uses the interpreter from `<leader>cv` (IPython if installed there). After switching interpreter: `<leader>rn`.
 
