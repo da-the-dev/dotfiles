@@ -11,6 +11,8 @@ return {
       local parsers = {
         "python", "c", "cpp", "lua", "bash",
         "markdown", "markdown_inline", "vim", "vimdoc", "query",
+        -- config and infrastructure files
+        "yaml", "json", "toml", "terraform", "hcl", "dockerfile", "make", "sql", "html", "gitignore",
       }
       -- math in markdown; the only parser here that can't be built without the CLI
       if vim.fn.executable("tree-sitter") == 1 then
@@ -47,10 +49,27 @@ return {
   },
 
   -- LSP: server configs come from nvim-lspconfig, servers are installed via brew
-  -- (basedpyright, ruff, lua-language-server; clangd comes with Xcode)
+  -- (basedpyright, ruff, lua-language-server, ..., see Brewfile; clangd comes with Xcode).
+  -- A server that isn't installed is skipped.
   {
     "neovim/nvim-lspconfig",
+    dependencies = { "b0o/SchemaStore.nvim" },
     config = function()
+      -- JSON and YAML: schemas from schemastore.org by file name (package.json, GitHub workflows,
+      -- docker-compose.yml, ...): completion, hover docs and errors for keys and values
+      local schemastore = require("schemastore")
+      vim.lsp.config("jsonls", {
+        settings = { json = { schemas = schemastore.json.schemas(), validate = { enable = true } } },
+      })
+      vim.lsp.config("yamlls", {
+        settings = {
+          yaml = {
+            schemaStore = { enable = false, url = "" }, -- the plugin's list instead of downloading it
+            schemas = schemastore.yaml.schemas(),
+          },
+        },
+      })
+
       vim.lsp.config("basedpyright", {
         -- Like Pylance's default: no type checking, only undefined names, unresolved imports and
         -- syntax errors. "off" alone disables the first two as well, and with them the
@@ -78,6 +97,17 @@ return {
         end,
       })
       vim.lsp.enable({ "basedpyright", "ruff", "clangd", "lua_ls", "bashls", "marksman" })
+      -- Only when installed: jsonls and yamlls start through a function, which nvim can't check
+      -- first, so every JSON/YAML file would open with a "Spawning language server" error
+      for server, exe in pairs({
+        terraformls = "terraform-ls",
+        yamlls = "yaml-language-server",
+        jsonls = "vscode-json-language-server",
+        dockerls = "docker-langserver",
+        taplo = "taplo",
+      }) do
+        if vim.fn.executable(exe) == 1 then vim.lsp.enable(server) end
+      end
 
       -- gd: go to definition, like <C-]> (stock gd is a text search for a local declaration,
       -- and stays that way in buffers without a language server)

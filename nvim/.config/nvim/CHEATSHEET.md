@@ -91,6 +91,9 @@ and help files.
 
 - **Completion:** `Tab` or `Enter` accept, `<C-n>` / `<C-p>` select, `<C-Space>` open, `<C-e>` close (then `Enter` makes a new line).
 - **Surround:** `ysiw"` add quotes around a word, `cs"'` change `"` to `'`, `ds"` remove.
+- **Other languages:** Terraform, YAML, JSON, Dockerfile and TOML get a language server too (from
+  the Brewfile). YAML and JSON files known to schemastore.org (GitHub workflows, `package.json`,
+  compose files, ...) also get their keys checked and completed.
 
 ## Git
 Changed lines are marked in the sign column. For commits, branches and the rest: `<leader>gg` (lazygit).

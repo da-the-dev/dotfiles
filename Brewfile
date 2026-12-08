@@ -16,5 +16,11 @@ brew "shellcheck"
 brew "shfmt"
 cask "notunes"
 brew "marksman"
+# language servers for config / infrastructure files (nvim)
+brew "terraform-ls"
+brew "yaml-language-server"
+brew "vscode-langservers-extracted" # vscode-json-language-server
+brew "dockerfile-language-server"
+brew "taplo" # TOML
 
 
