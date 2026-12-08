@@ -88,10 +88,13 @@ and help files.
 | `van`, then `an` * | Select the code around the cursor, bigger each press; `o` * jumps between its ends |
 | `<leader>cf` | Format file / selection (Python: also ruff's fixes, e.g. sorts imports and removes unused ones) |
 | `<leader>cd` / `<leader>cD` | List problems in all open files / this file |
+| `<leader>cl` | Type-check with mypy now (it also runs on open and after saves) |
 | `<leader>cv` | Choose Python interpreter |
 
 - **Completion:** `Tab` or `Enter` accept, `<C-n>` / `<C-p>` select, `<C-Space>` open, `<C-e>` close (then `Enter` makes a new line).
 - **Surround:** `ysiw"` add quotes around a word, `cs"'` change `"` to `'`, `ds"` remove.
+- **Type checking:** mypy, in projects whose venv has it installed (with a `src/` folder: only
+  files there). Its problems say "mypy"; the language server's say "basedpyright".
 - **Other languages:** Terraform, YAML, JSON, Dockerfile and TOML get a language server too (from
   the Brewfile). YAML and JSON files known to schemastore.org (GitHub workflows, `package.json`,
   compose files, ...) also get their keys checked and completed.
