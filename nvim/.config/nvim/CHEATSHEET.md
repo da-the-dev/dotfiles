@@ -181,7 +181,7 @@ Saving writes a normal notebook (outputs included). A kernel starts on the first
 | Key | Action |
 |---|---|
 | `<leader>x` | Toggle checkbox (line or selection) |
-| `:RenderMarkdown toggle` | Rendered / raw |
+
 
 Math (`$...$`, `$$...$$`) is shown as Unicode; the cursor line shows the source. Write `\$5` for a
 dollar sign when a line has two of them.
