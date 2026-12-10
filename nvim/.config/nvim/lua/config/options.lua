@@ -3,6 +3,9 @@ vim.opt.wrap = false
 
 vim.opt.number = true
 vim.opt.relativenumber = true
+-- Always open: text doesn't shift when a sign appears. Also for wide Markdown tables: render-markdown
+-- fits them to the window before its heading icons open the column, so they came out 2 too wide.
+vim.opt.signcolumn = "yes"
 vim.opt.expandtab = true
 vim.opt.shiftwidth = 2
 vim.opt.termguicolors = true
