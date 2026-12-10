@@ -1,5 +1,5 @@
 # Terminal: Alt+Enter
-alt - return : open -na Ghostty.app --args
+alt - return : open -na Rex.app --args
 # Firefox: Alt+b
 alt - b : open -na Firefox.app --args
 # Obisidian: Alt+O
