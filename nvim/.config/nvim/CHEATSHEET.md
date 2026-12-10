@@ -59,12 +59,13 @@ Each tab page (`:tabnew`, `gt` / `gT`) has its own buffers. `:ScopeMoveBuf 2` mo
 right, and highlights the one the cursor is in. It comes from the language server, so it works in
 Python (notebooks too), Lua, C/C++, shell and Markdown; elsewhere it says "No client found" (also
 right after opening a file, before the server is up: `R` in the outline).
-It opens without taking the cursor: `<C-l>` goes to it, `<C-h>` back.
+The cursor goes to it when it opens: `<C-h>` goes back to the code, `<C-l>` to the outline.
 
 | Key (in the outline) | Action |
 |---|---|
-| `Enter` or `o` | Jump to the symbol (the cursor goes back to the code) |
-| `<Space>` / `z` | Unfold or fold one (e.g. a class's methods) / fold all |
+| `Enter` | Unfold or fold a symbol with others inside (e.g. a class), jump to any other |
+| `o` | Jump to the symbol, also a class (the cursor goes back to the code) |
+| `z` | Fold all |
 | `r` | Rename the symbol everywhere (like `grn`) |
 | `R` / `q` / `?` | Refresh / close / all keys |
 

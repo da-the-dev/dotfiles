@@ -95,7 +95,22 @@ return {
     end,
     opts = {
       sources = { "filesystem", "buffers", "git_status", "document_symbols" }, -- defaults + outline
-      document_symbols = { follow_cursor = true }, -- outline highlights the symbol the cursor is in
+      document_symbols = {
+        follow_cursor = true, -- outline highlights the symbol the cursor is in
+        window = {
+          mappings = {
+            -- like Enter in the explorer: folds what has something inside, jumps to the rest
+            -- (default: always jumps, which `o` still does; Space folds after a 1s wait for <leader> keys)
+            ["<cr>"] = {
+              function(state)
+                local node = state.tree:get_node()
+                state.commands[node:has_children() and "toggle_node" or "jump_to_symbol"](state)
+              end,
+              desc = "fold_or_jump",
+            },
+          },
+        },
+      },
       event_handlers = {
         -- neo-tree opens files with :buffer, which (unlike :edit) doesn't reuse the empty [No Name]
         -- buffer nvim starts with, so that stayed in the tab bar (neo-tree issue #2114). Drop it.
