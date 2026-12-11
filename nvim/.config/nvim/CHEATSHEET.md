@@ -77,7 +77,8 @@ and help files.
 |---|---|
 | `gd` or `<C-]>` * | Go to definition |
 | `gri` * / `grt` * | Go to implementation / type definition |
-| `grr` * | References |
+| `grr` * | References (every use of the variable / function) |
+| `<leader>ci` / `<leader>co` | Call hierarchy: who calls this function / what it calls |
 | `<C-t>` / `<C-o>` * | Back (after a definition / any jump) |
 | `K` * | Documentation |
 | `grn` * / `gra` * | Rename / code action (add import, fixes) |
