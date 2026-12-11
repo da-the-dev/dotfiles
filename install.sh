@@ -84,6 +84,14 @@ install_linux() {
     install -m 755 "$tmp/lazygit" "$BIN/lazygit"
   fi
 
+  if needs difft; then
+    tag="$(latest_tag Wilfred/difftastic)"
+    local dft_arch; [ "$arch" = x86_64 ] && dft_arch=x86_64-unknown-linux-musl || dft_arch=aarch64-unknown-linux-gnu
+    log "difftastic $tag"
+    curl -fsSL "https://github.com/Wilfred/difftastic/releases/download/$tag/difft-$tag-$dft_arch.tar.gz" | tar -xz -C "$tmp"
+    install -m 755 "$tmp/difft" "$BIN/difft"
+  fi
+
   if needs lua-language-server; then
     tag="$(latest_tag LuaLS/lua-language-server)"
     local lls_arch; [ "$arch" = x86_64 ] && lls_arch=x64 || lls_arch=arm64

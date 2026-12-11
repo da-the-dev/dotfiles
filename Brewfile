@@ -4,6 +4,7 @@ brew "neovim"
 brew "ripgrep"
 brew "tree-sitter-cli"
 brew "lazygit"
+brew "difftastic" # git diff (git/.config/git/config) and lazygit
 brew "lua-language-server"
 brew "basedpyright"
 brew "ruff"

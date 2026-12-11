@@ -35,7 +35,7 @@ foreach ($bucket in 'extras', 'nerd-fonts') {
 }
 
 $apps = @(
-  'neovim', 'ripgrep', 'fd', 'lazygit', 'uv', 'pwsh',
+  'neovim', 'ripgrep', 'fd', 'lazygit', 'difftastic', 'uv', 'pwsh',
   'tree-sitter', 'mingw', 'make',            # parsers and telescope's fuzzy matcher are compiled with gcc
   'lua-language-server', 'llvm', 'marksman', # llvm: clangd
   'nodejs-lts', 'shellcheck', 'shfmt',       # bash-language-server needs Node.js

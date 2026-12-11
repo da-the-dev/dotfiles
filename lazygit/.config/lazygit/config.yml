@@ -1,2 +1,9 @@
 os:
   editPreset: nvim-remote
+git:
+  # difftastic (git's diff.external); `|` switches to git's plain diff
+  diffRenderers:
+    - type: extDiff
+      command: difft --color=always --background={{colorScheme}} --width={{width}} --context={{diffContext}}
+    - type: rawGit
+      name: default
