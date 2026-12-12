@@ -21,6 +21,10 @@ return {
       -- also color the line number of a changed line, so the change still shows where an
       -- error or warning takes the sign column
       numhl = true,
+      -- nvim's own diff, never `git diff`: that one goes through difftastic (git/.config/git/config),
+      -- whose output gitsigns can't read, so no marks at all. Gitsigns reads this from 'diffopt',
+      -- but misses it on nvim 0.13 (vim.opt.diffopt:get() is now a map, it expects a list).
+      diff_opts = { internal = true },
       on_attach = function(buf)
         local gs = require("gitsigns")
         local function map(mode, lhs, rhs, desc)
