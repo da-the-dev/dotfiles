@@ -102,7 +102,11 @@ and help files.
   compose files, ...) also get their keys checked and completed.
 
 ## Git
-Changed lines are marked in the sign column. For commits, branches and the rest: `<leader>gg` (lazygit).
+Lines changed since the last commit are marked in the sign column, as in VSCode: green `┃` added,
+blue `┃` changed, red `▁` / `▔` lines deleted below / above, `~` changed with lines deleted next to
+it. Staged changes get darker marks. The line number takes the same color, so a change still shows
+where an error or warning takes the sign column. Files git doesn't track yet get no marks.
+For commits, branches and the rest: `<leader>gg` (lazygit).
 
 | Key | Action |
 |---|---|

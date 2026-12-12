@@ -16,6 +16,20 @@ return {
         widget = "#202020",        -- editorWidget.background
         widget_border = "#454545", -- editorHoverWidget.border (VSCode default; Dark Modern keeps it)
       }
+      -- Git marks in the sign column (gitsigns): Dark Modern's editorGutter.*Background.
+      -- Staged marks: VSCode darkens them 50% (editorGutter.*SecondaryBackground), and so would
+      -- gitsigns, but that is barely visible on this background; 25% here.
+      local gutter = {
+        Add = { "#2EA043", "#237832" },
+        Change = { "#0078D4", "#005A9F" },
+        Delete = { "#F85149", "#E81309" },
+      }
+      local git_signs = {}
+      for name, kind in pairs({ Add = "Add", Change = "Change", Changedelete = "Change", Delete = "Delete", Topdelete = "Delete" }) do
+        git_signs["GitSigns" .. name] = { fg = gutter[kind][1] }
+        git_signs["GitSignsStaged" .. name] = { fg = gutter[kind][2] }
+        git_signs["GitSignsStaged" .. name .. "Nr"] = { fg = gutter[kind][2] } -- else derived 50% darker
+      end
       require("vscode").setup({
         style = "dark",
         color_overrides = {
@@ -25,7 +39,7 @@ return {
           vscPopupBack = dm.widget,
           vscPopupFront = dm.fg,
         },
-        group_overrides = {
+        group_overrides = vim.tbl_extend("error", git_signs, {
           StatusLine = { fg = dm.fg, bg = dm.chrome },
           StatusLineNC = { fg = dm.muted, bg = dm.chrome },
           WinSeparator = { fg = dm.border, bg = "NONE" },
@@ -37,7 +51,7 @@ return {
           NeoTreeNormalNC = { fg = dm.fg, bg = dm.chrome },
           NeoTreeEndOfBuffer = { fg = dm.chrome, bg = dm.chrome },
           NeoTreeWinSeparator = { fg = dm.border, bg = dm.chrome },
-        },
+        }),
       })
       vim.cmd.colorscheme("vscode")
     end,

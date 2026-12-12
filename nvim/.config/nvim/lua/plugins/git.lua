@@ -18,6 +18,9 @@ return {
     version = "*",
     event = { "BufReadPre", "BufNewFile" },
     opts = {
+      -- also color the line number of a changed line, so the change still shows where an
+      -- error or warning takes the sign column
+      numhl = true,
       on_attach = function(buf)
         local gs = require("gitsigns")
         local function map(mode, lhs, rhs, desc)
