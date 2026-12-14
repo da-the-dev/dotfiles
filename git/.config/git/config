@@ -17,6 +17,10 @@
 	last = log -1 --stat
 	lg = log --oneline --graph --decorate
 
+[core]
+	# Non-ASCII file names as they are, not "caf\303\251.md". gitsigns' <leader>gb in nvim
+	# passes the names from `git blame` straight to `git show` and broke on quoted ones
+	quotePath = false
 [init]
 	defaultBranch = main
 [push]
