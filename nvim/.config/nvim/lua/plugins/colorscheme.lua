@@ -56,4 +56,14 @@ return {
       vim.cmd.colorscheme("vscode")
     end,
   },
+
+  -- Slightly dim every window but the current one (text and syntax colors fade toward the background)
+  {
+    "TaDaa/vimade",
+    event = "VeryLazy",
+    opts = {
+      ncmode = "windows", -- dim by window, so a second split of the same file dims too
+      fadelevel = 0.7,    -- 1 = no dimming, 0 = invisible
+    },
+  },
 }
