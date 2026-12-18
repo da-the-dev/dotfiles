@@ -1,5 +1,8 @@
 vim.g.mapleader = " "
-vim.opt.wrap = false
+-- I'm not decided on this one.
+-- I think wrap is better after I
+-- fixed .md files
+vim.opt.wrap = true
 
 vim.opt.number = true
 vim.opt.relativenumber = true
